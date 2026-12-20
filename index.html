@@ -1,80 +1,109 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>For BoBo ✿</title>
-<style>
-*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;color:#592433;background:#fff6e6;background-image:linear-gradient(90deg,#ffb6af36 50%,transparent 50%),linear-gradient(#ffb6af36 50%,transparent 50%);background-size:34px 34px;font:16px/1.5 system-ui;text-align:center}
-main{margin:auto;width:min(100%,490px);padding:16px 16px 40px}
-#gate{display:grid;min-height:95svh;align-content:center}
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>BoBo’s Birthday Garden</title><style>
+*{box-sizing:border-box}body{margin:0;background:repeating-linear-gradient(90deg,#efb7b7 0 15px,#f7cbbe 15px 30px);color:#253f35;text-align:center;font:16px/1.5 system-ui}main{max-width:580px;margin:auto;padding:14px 12px 88px}#gate{display:grid;align-content:center;min-height:95svh}
 [hidden]{display:none!important}
-form,article{background:#fffaf0;border:1px solid #e7c2ae;box-shadow:0 12px 32px #7624361f;border-radius:48% 48% 12px 12px;padding:50px 24px 32px;outline:1px dashed #c97774;outline-offset:-9px}
-small,nav{font:bold 11px monospace;text-transform:uppercase;letter-spacing:2px}
-h1,h2{font:italic bold clamp(42px,11vw,60px)/1 Georgia;letter-spacing:-.06em;margin:16px 0;color:#a32946}
-h1 b{display:block;font-size:1.45em;font-style:normal}
-svg{width:168px;display:block;margin:15px auto;overflow:visible}
-input,button,a{font:inherit;color:inherit;padding:12px 16px;border:0;border-radius:40px;background:#fff9ed;cursor:pointer;min-height:46px}
-input,form button{width:100%;margin-top:10px;text-align:center}
-input{border:1px solid #d8a49c;background:white}
-button,a{font-weight:bold;background:#92243f;color:#fff9ed;text-decoration:none}
-nav,.controls{display:flex;align-items:center;justify-content:space-between}
-nav button{color:inherit;background:none;font:inherit}
-#deck{position:relative;width:76%;margin:32px auto 20px;touch-action:pan-y}
-#deck:before,#deck:after,figure{background:white;box-shadow:0 5px 18px #5d2a3430;border:1px solid #eedace}
-#deck:before,#deck:after{content:'';position:absolute;inset:0;transform:rotate(-7deg)}
-#deck:after{transform:rotate(6deg);background:#ffd9cc}
-figure{position:relative;z-index:1;padding:10px;margin:0;transform:rotate(-2deg)}
-figure:before{content:'';position:absolute;width:38%;height:29px;background:#f7d383bc;left:31%;top:-13px;transform:rotate(5deg)}
-img{display:block;width:100%;height:clamp(235px,41svh,410px);object-fit:contain;background:#fff6ec}
-figcaption{font:italic 20px Georgia;padding:14px 0 6px}
-.controls{max-width:310px;margin:auto}
-article{border-radius:8px;padding:28px 24px;margin:24px 0 16px;text-align:left;font:19px/1.55 Georgia}
-h2{font-size:33px}a{display:block;font:italic bold 19px Georgia;margin:10px auto;background:#355948}
-#show h1,#show b,article{animation:rise .8s both}#show b{animation-delay:.27s}
-#bow{animation:float 3s ease-in-out infinite;transform-origin:center}
-@keyframes rise{from{opacity:0;transform:translateY(24px) rotate(-5deg)}}
-@keyframes float{50%{transform:translateY(-6px) rotate(4deg)}}
+form,section{background:#fff8e7;outline:1px dashed #b09971;outline-offset:-9px;box-shadow:0 8px 28px #6b392637;border-radius:22px;padding:26px 20px;animation:open .65s both}
+form{border-radius:190px 190px 18px 18px;padding:44px 26px 30px;max-width:405px;margin:auto}
+svg{width:100%;max-width:340px;display:block;margin:auto;animation:sway 4s infinite ease-in-out}
+h1,h2,h3{font:italic normal clamp(42px,12vw,65px)/.98 Georgia;letter-spacing:-.055em;margin:16px 0;color:#982e47}
+h1 strong{display:block;font:normal 1.5em/.95 Georgia;letter-spacing:-.08em;animation:open 1s .23s both}
+h2{font-size:42px}h3{font-size:30px}
+small,header{font:bold 11px monospace;letter-spacing:1.8px;text-transform:uppercase}
+header,.row{display:flex;justify-content:space-between;align-items:center}
+button,input,a{font:600 15px system-ui;cursor:pointer;padding:12px 18px;min-height:46px;background:#244e40;color:#fff9e9;border:0;border-radius:30px;text-decoration:none}button:active{transform:scale(.96)}input,form button{width:100%;margin-top:12px}input{font-size:16px;background:white;text-align:center;color:#242421;border:1px solid #deae9d}
+header button{background:none;color:inherit;font:inherit;padding:4px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,580px);display:flex;background:#193e32;z-index:4;padding:5px 3px max(6px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+nav button{flex:1;background:none;font-size:clamp(10px,3vw,13px);padding:5px 0;border-radius:12px}nav span{font:23px Georgia;display:block}nav [aria-current=true]{background:#ffdbcd;color:#78293c}
+#fan{display:flex;justify-content:center;margin:34px auto 40px}
+#fan img{width:34%;aspect-ratio:3/4;object-fit:cover;object-position:center 28%;border:5px solid white;border-bottom-width:16px;box-shadow:0 5px 12px #60392744;transform:rotate(-12deg);cursor:pointer}
+#fan img:nth-child(2){transform:translateY(-13px) rotate(3deg);z-index:1;margin:0 -6%}
+#fan img:last-child{transform:rotate(13deg)}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px 0}
+#grid button{background:white;padding:6px;border-radius:2px;box-shadow:0 4px 12px #67463830;color:#77324a;font:italic 16px Georgia;animation:open .6s both}
+#grid button:nth-child(3n+1){grid-column:span 2}
+#grid img{display:block;width:100%;height:clamp(160px,49vw,285px);object-fit:cover;object-position:center 28%;margin-bottom:9px}
+dialog{background:#142821;color:white;width:100%;max-width:600px;max-height:96svh;border:0;border-radius:18px;padding:14px}dialog::backdrop{background:#101a17ed}
+#portrait{width:100%;height:65svh;object-fit:contain;touch-action:pan-y}
+article{text-align:left;font:19px/1.7 Georgia;background:repeating-linear-gradient(transparent 0 31px,#cab89c66 31px 32px);padding:8px}
+details{background:#fbd9cd;margin:16px 0;padding:18px;border-radius:5px;font:italic 20px/1.5 Georgia;box-shadow:0 3px 6px #693a2226}
+details:nth-child(even){background:#e0e9ce}summary{cursor:pointer}details[open] p{animation:open .6s both}
+#storyPic{width:100%;height:39svh;object-fit:contain;background:#f5e5cf;border:7px solid white;box-shadow:0 4px 12px #58352226}
+#storyText{font:19px/1.45 Georgia;min-height:90px}
+#disc{width:190px;aspect-ratio:1;margin:25px auto;border-radius:50%;background:radial-gradient(circle,#fff8e7 3%,#df7583 4% 30%,transparent 31%),repeating-radial-gradient(#202e28 0 2px,#38453f 3px 4px);animation:spin 7s linear infinite;display:grid;place-items:center;color:#fff;font-size:32px}
+a{display:block;margin:10px 0}a small{display:block;margin-top:6px;color:#f7ceae}
+@keyframes open{from{opacity:0;transform:translateY(25px) rotate(-3deg)}}@keyframes sway{50%{transform:rotate(3deg)}}@keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-<main><section id=gate><form><small>✦ &nbsp; For Naina &nbsp; ✦</small>
-<h1>A birthday<br>keepsake</h1>
-<svg viewBox="0 0 180 134" aria-hidden="true"><g stroke="#94263e" stroke-width="3" stroke-linejoin="round"><rect x="32" y="54" width="116" height="76" rx="5" fill="#ffc5bd"/><rect x="24" y="43" width="132" height="24" rx="4" fill="#ffe6cd"/><path fill="#c73951" d="M78 43h24v87H78z"/><g id="bow" fill="#ee6171"><path d="M90 43C-26 52 44-45 90 43C136-45 206 52 90 43Z"/><path d="M90 42Q66 11 54 27M90 42Q114 11 126 27" fill="none"/><circle cx="90" cy="38" r="12"/></g></g><path fill="#d59b37" d="M12 3Q13 18 25 20Q13 21 12 37Q11 21 0 20Q11 18 12 3M165 78l5 13 10 4-10 4-5 13-4-13-10-4 10-4Z"/></svg>
-<label for=code>Our secret code</label><input id=code type=password required autocomplete=off><button>Untie the ribbon ✿</button><div id=err role=alert></div></form></section>
-<section style="overflow:clip" id=show hidden><nav>✿ Birthday edition<button onclick="location.reload()">Lock ↗</button></nav>
-<h1>HBD Mela <b>BoBo</b></h1>
-<div id=album hidden><small>I kept these, too.</small>
-<div id=deck><figure><img alt="A portrait of Naina"><figcaption></figcaption></figure></div>
-<div class=controls><button aria-label=Previous onclick="turn(-1)">←</button><small id=count></small><button aria-label=Next onclick="turn(1)">→</button></div></div>
-<article><small>One little birthday note</small><h2>Dear BoBo,</h2>
-<p id=memory hidden>You probably forgot sending some of these. I didn’t. I saved them as they came in, one by one. Then I tried to pick a favorite for your birthday. You can see how well that went.</p>
-<p>I hope someone makes you laugh right when you’re trying to look serious for the cake photo. That’s the picture I want from today.</p>
-<p>May this year bring you good news on ordinary Tuesdays and a hundred little reasons to say, “Wait, take one more.”</p>
-<i>Happy birthday, Naina! ✿</i></article>
-<button id=wish>Make a wish ✦</button><p id=message aria-live=polite></p>
-<h2>For the birthday girl</h2>
-<a rel=noreferrer target=_blank href="https://www.youtube.com/results?search_query=Tera+Woh+Pyar+Coke+Studio">♫ &nbsp; Tera Woh Pyaar ↗</a>
-<a rel=noreferrer target=_blank href="https://www.youtube.com/results?search_query=Aaj+Jaane+Ki+Zid+Na+Karo+Farida+Khanum">♫ &nbsp; Aaj Jaane Ki Zid Na Karo ↗</a></section></main>
+</style><main><div id=gate><form><svg viewBox="0 0 350 120" aria-hidden="true"><defs><g id="flower"><ellipse transform="rotate(0)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(51.42857142857143)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(102.85714285714286)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(154.28571428571428)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(205.71428571428572)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(257.14285714285717)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(308.57142857142856)" cy="-12" rx="7" ry="14"/><circle r="6" fill="#e5a939"/></g></defs>
+<path d="M175 112Q133 29 24 66M175 112Q222 28 326 66M175 112V30" fill="none" stroke="#57735b" stroke-width="3"/>
+<g transform="translate(175 0) scale(1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#flower" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#flower" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#flower" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g><g transform="translate(175 0) scale(-1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#flower" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#flower" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#flower" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g>
+<use href="#flower" transform="translate(175 38) scale(1.35)" fill="#f693a3"/><path fill="none" stroke="#b23348" stroke-width="5" d="M175 105C99 117 142 66 175 105C206 66 256 117 175 105L153 119M175 105L197 119"/></svg><h1>For Naina</h1><small>A birthday garden</small><p>One little secret opens it all.</p><input id=code aria-label="Secret code" type=password placeholder="Secret code" required><button>Open my present ✿</button><div role=alert id=err></div></form></div>
+<div id=show hidden><header>✿ Naina’s birthday<button onclick="location.reload()">Lock ↗</button></header>
+<section><svg viewBox="0 0 350 120" aria-hidden="true"><defs><g id="bloom"><ellipse transform="rotate(0)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(51.42857142857143)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(102.85714285714286)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(154.28571428571428)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(205.71428571428572)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(257.14285714285717)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(308.57142857142856)" cy="-12" rx="7" ry="14"/><circle r="6" fill="#e5a939"/></g></defs>
+<path d="M175 112Q133 29 24 66M175 112Q222 28 326 66M175 112V30" fill="none" stroke="#57735b" stroke-width="3"/>
+<g transform="translate(175 0) scale(1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#bloom" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#bloom" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#bloom" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g><g transform="translate(175 0) scale(-1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#bloom" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#bloom" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#bloom" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g>
+<use href="#bloom" transform="translate(175 38) scale(1.35)" fill="#f693a3"/><path fill="none" stroke="#b23348" stroke-width="5" d="M175 105C99 117 142 66 175 105C206 66 256 117 175 105L153 119M175 105L197 119"/></svg><h1>HBD Mela <strong>BoBo</strong></h1><small>Today belongs to you</small><div id=fan></div><button onclick="go(1)">Open your letter ✉</button><p id=message role=status></p></section>
+<section hidden><small>01 • Birthday post</small><h2>Dear BoBo,</h2><article><p id=memory hidden>You probably forgot sending some of these. I didn’t. I saved them as they came in, one by one. Then I tried to pick a favorite for your birthday. You can see how well that went.</p>
+<p>Somewhere in your phone there’s probably a picture you almost deleted because you didn’t like the angle. I bet it’s one of the ones I’d have kept.</p><p>I hope someone makes you laugh right when you’re trying to look serious for the cake photo. That’s the one I want from today.</p><p>May this year bring you good news on ordinary Tuesdays and a hundred reasons to say, “Wait, take one more.”</p><i>Happy birthday, Naina! ✿</i></article><p><button onclick="go(2)">See what I saved →</button></p></section>
+<section hidden><small>02 • The photo album</small><h2>Kept by me</h2><p id=hint>Open the full birthday link to see the pictures.</p><div id=grid></div><button onclick="go(3)">Read the stories →</button></section>
+<section hidden><small>03 • Behind the pictures</small><h2>Little stories</h2><img id=storyPic hidden alt="Story portrait"><h3 id=storyName></h3><p id=storyText></p><div class=row><button onclick="story(-1)">←</button><small id=page></small><button onclick="story(1)">→</button></div></section>
+<section hidden><small>04 • Open when…</small><h2>Pocket notes</h2>
+<details><summary>You wake up tomorrow</summary><p>Birthday rules have a 24-hour grace period. Cake for breakfast is still allowed.</p></details>
+<details><summary>You catch yourself overthinking</summary><p>Go make chai. Let the tea steep longer than the thought this time.</p></details>
+<details><summary>Something good happens</summary><p>Send the long voice note. Start at the beginning. Keep all the unnecessary details.</p></details>
+<details><summary>You need a little courage</summary><p>Remember one thing you do easily now that used to scare you. Give today’s version of you the same chance.</p></details>
+<button id=wish>Make a birthday wish ✦</button><p id=result></p></section>
+<section hidden><small>05 • Birthday mixtape</small><h2>BoBo on vinyl</h2><div id=disc>✦　</div><button id=play>♫ Play birthday tune</button><p>Three songs to open on YouTube</p>
+<a target=_blank rel=noreferrer href="https://www.youtube.com/results?search_query=Tera%20Woh%20Pyaar%20Asim%20Azhar%20%26%20Momina%20Mustehsan">Tera Woh Pyaar ↗<small>Asim Azhar & Momina Mustehsan</small></a><a target=_blank rel=noreferrer href="https://www.youtube.com/results?search_query=Aaj%20Jaane%20Ki%20Zid%20Na%20Karo%20Farida%20Khanum">Aaj Jaane Ki Zid Na Karo ↗<small>Farida Khanum</small></a><a target=_blank rel=noreferrer href="https://www.youtube.com/results?search_query=Mere%20Rashke%20Qamar%20Rahat%20Fateh%20Ali%20Khan">Mere Rashke Qamar ↗<small>Rahat Fateh Ali Khan</small></a></section>
+<nav><button onclick="go(0)"><span>✿</span>Garden</button><button onclick="go(1)"><span>✉</span>Letter</button><button onclick="go(2)"><span>▧</span>Gallery</button><button onclick="go(3)"><span>☾</span>Stories</button><button onclick="go(4)"><span>✦</span>Notes</button><button onclick="go(5)"><span>♫</span>Music</button></nav></div></main>
+<dialog id=viewer><div class=row><small id=count></small><button onclick="$('viewer').close()">Close ×</button></div><img id=portrait alt="Naina"><div class=row><button onclick="turn(-1)">←</button>Swipe<button onclick="turn(1)">→</button></div></dialog>
 <script>
-const photos=[];
-const $=id=>document.getElementById(id), motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-let i=0,start;
-function turn(d){
- i=(i+d+photos.length)%photos.length;
- document.querySelector('img').src=photos[i];
- document.querySelector('figcaption').textContent=['This one made the cover.','Remember this one?','Another keeper.','Still couldn’t choose.','One more, obviously.'][i%5];
- $('count').textContent=(i+1)+' / '+photos.length+' • Swipe';
- if(motion)document.querySelector('figure').animate([{transform:'translateX('+d*30+'px) rotate(7deg)',opacity:0},{transform:'rotate(-2deg)',opacity:1}],{duration:520,easing:'ease-out',delay:d?0:540,fill:'backwards'})
+const photos=[];const $=id=>document.getElementById(id),motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(i){
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=j!==i);
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-current',i===j));
+ scrollTo(0,0)
 }
-$('deck').ontouchstart=e=>start=e.touches[0].clientX;
-$('deck').ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>45)turn(dx<0?1:-1)};
+let pos=0,chapter=0;
+function turn(d){pos=(pos+d+photos.length)%photos.length;$('portrait').src=photos[pos];$('count').textContent=(pos+1)+' / '+photos.length}
+function view(i){pos=i;turn(0);$('viewer').showModal()}
+const tales=[
+['The cover debate','I opened the folder to choose one picture for your birthday. This was the first contender. Then I scrolled. That was my mistake.'],
+['Just one more','The light blue, the tilted head, the tiny smile. I had already picked a cover and here I was, changing my mind again.'],
+['The filter department','Someone made a filter with a whole lot of tiny hearts. BoBo tried it. Somewhere in my camera roll, another permanent resident moved in.'],
+['The almost candid','A sideways glance, a pearl necklace, and a photo that looks like the middle of a story. I still want to know what happened just outside the frame.'],
+['The final decision','By this point I had invented a whole gallery to avoid making a decision. So you get to pick the favorite. I’m keeping all of them.']];
+function story(d){chapter=(chapter+d+tales.length)%tales.length;
+ $('storyName').textContent=tales[chapter][0];$('storyText').textContent=tales[chapter][1];$('page').textContent=(chapter+1)+' / '+tales.length;
+ if(photos.length){$('storyPic').hidden=false;$('storyPic').src=photos[chapter];if(motion)$('storyPic').animate([{opacity:0,transform:'rotate(-5deg)'},{opacity:1,transform:'none'}],420)}}
+function swipe(el,fn){let x;el.ontouchstart=e=>x=e.touches[0].clientX;el.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45)fn(dx<0?1:-1)}}
+swipe($('portrait'),turn);swipe($('storyPic'),story);
+function album(){
+ $('memory').hidden=true;
+ if(photos.length){$('memory').hidden=false;$('hint').textContent=photos.length+' photographs • Tap to enlarge';
+ photos.forEach((src,i)=>{let b=document.createElement('button'),img=new Image();img.src=src;img.alt='Naina';b.append(img,'No. '+(i+1));b.onclick=()=>view(i);$('grid').append(b);
+ if(i<3){let copy=img.cloneNode();copy.onclick=b.onclick;$('fan').append(copy)}})}
+ story(0)
+}
+let audio;
+$('play').onclick=async()=>{
+ if(audio){audio.close();audio=null;$('play').textContent='♫ Play birthday tune';return}
+ const ctx=audio=new AudioContext();await ctx.resume();$('play').textContent='Stop tune';
+ let t=ctx.currentTime;
+ for(let [i,n] of [0,0,2,0,5,4,0,0,2,0,7,5,0,0,12,9,5,4,2,10,10,9,5,7,5].entries()){
+ let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=392*2**(n/12);o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.14,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.start(t);o.stop(t+.85);t+=[0,1,6,7,12,13,19,20].includes(i)?.2:[5,11,18].includes(i)?.78:.39}
+ setTimeout(()=>{if(audio===ctx)$('play').click()},(t-ctx.currentTime+1)*1000)
+};
 function burst(){
  if(!motion)return;
  for(let j=0;j<25;j++){
  let f=document.createElement('span');f.textContent=j%2?'✿':'✦';f.style.cssText='position:fixed;pointer-events:none;z-index:5;top:-32px;color:'+(j%2?'#d35768':'#d29830')+';font-size:22px;left:'+Math.random()*85+'vw';
  document.body.append(f);f.animate([{transform:'none'},{transform:'translateY(110vh) rotate(390deg)'}],1800+Math.random()*2200).onfinish=()=>f.remove()
  }}
-$('wish').onclick=()=>{burst();$('message').textContent='Keep it a secret, BoBo. Fingers crossed for you!'}
+$('wish').onclick=()=>{burst();$('result').textContent='Keep it a secret, BoBo. Fingers crossed for you!'}
 document.querySelector('form').onsubmit=async e=>{
  e.preventDefault();
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('code').value));
  if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')!=='75693dc261cbde23f5343b6afa9623f00f64cb46a8ee196f09a173aa23523b14'){$('err').textContent='Try the code again.';return}
- $('gate').hidden=true;$('show').hidden=false;scrollTo(0,0);burst();
+ $('gate').hidden=true;$('show').hidden=false;scrollTo(0,0);burst();go(0);story(0);
  if(location.hash){
  $('message').textContent='Opening the album…';
  try {
@@ -85,6 +114,7 @@ document.querySelector('form').onsubmit=async e=>{
  $('message').textContent='';
  }catch{$('message').textContent='Couldn’t open the photos. Reopen the full link and try again.'}
  }
- if(photos.length){$('album').hidden=$('memory').hidden=false;turn(0)}
+
+ album()
 }
 </script></html>
