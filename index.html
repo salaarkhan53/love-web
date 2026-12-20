@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>For BoBo ✿</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#592433;background:#fff6e6;background-image:linear-gradient(90deg,#ffb6af36 50%,transparent 50%),linear-gradient(#ffb6af36 50%,transparent 50%);background-size:34px 34px;font:16px/1.5 system-ui;text-align:center}
+*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;color:#592433;background:#fff6e6;background-image:linear-gradient(90deg,#ffb6af36 50%,transparent 50%),linear-gradient(#ffb6af36 50%,transparent 50%);background-size:34px 34px;font:16px/1.5 system-ui;text-align:center}
 main{margin:auto;width:min(100%,490px);padding:16px 16px 40px}
 #gate{display:grid;min-height:95svh;align-content:center}
 [hidden]{display:none!important}
@@ -66,7 +66,7 @@ $('deck').ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx
 function burst(){
  if(!motion)return;
  for(let j=0;j<25;j++){
- let f=document.createElement('span');f.textContent=j%2?'✿':'✦';f.style.cssText='position:fixed;pointer-events:none;z-index:5;top:-32px;color:'+(j%2?'#d35768':'#d29830')+';font-size:22px;left:'+Math.random()*94+'vw';
+ let f=document.createElement('span');f.textContent=j%2?'✿':'✦';f.style.cssText='position:fixed;pointer-events:none;z-index:5;top:-32px;color:'+(j%2?'#d35768':'#d29830')+';font-size:22px;left:'+Math.random()*85+'vw';
  document.body.append(f);f.animate([{transform:'none'},{transform:'translateY(110vh) rotate(390deg)'}],1800+Math.random()*2200).onfinish=()=>f.remove()
  }}
 $('wish').onclick=()=>{burst();$('message').textContent='Keep it a secret, BoBo. Fingers crossed for you!'}
