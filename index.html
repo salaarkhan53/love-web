@@ -79,9 +79,9 @@ swipe($('portrait'),turn);swipe($('storyPic'),story);
 function album(){
  $('memory').hidden=true;
  if(photos.length){$('memory').hidden=false;$('hint').textContent=photos.length+' photographs • Tap to enlarge';
- photos.forEach((src,i)=>{let b=document.createElement('button'),img=new Image();img.src=src;img.alt='Naina';b.append(img,'No. '+(i+1));b.onclick=()=>view(i);$('grid').append(b);
+ photos.forEach((src,i)=>{if(i<$("grid").childElementCount)return;let b=document.createElement('button'),img=new Image();if(i>=5)img.loading='lazy';img.src=src;img.alt='Naina';b.append(img,'No. '+(i+1));b.onclick=()=>view(i);$('grid').append(b);
  if(i<3){let copy=img.cloneNode();copy.onclick=b.onclick;$('fan').append(copy)}})}
- story(0)
+ if(photos.length<=5)story(0)
 }
 let audio;
 $('play').onclick=async()=>{
@@ -112,7 +112,23 @@ document.querySelector('form').onsubmit=async e=>{
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
  photos.push(...JSON.parse(new TextDecoder().decode(plain)));
  $('message').textContent='';
- }catch{$('message').textContent='Couldn’t open the photos. Reopen the full link and try again.'}
+ album();
+ for(let part=0;part<10;part++){
+  $('hint').textContent=photos.length+' photos ready • Loading more…';
+  const res=await fetch('garden'+part+'.bin');
+  if(!res.ok)throw Error('Album unavailable');
+  const bytes=new Uint8Array(await res.arrayBuffer());
+  const buffer=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+  const view=new DataView(buffer);
+  for(let offset=0;offset<buffer.byteLength;){
+   const size=view.getUint32(offset);offset+=4;
+   photos.push(URL.createObjectURL(new Blob([new Uint8Array(buffer,offset,size)],{type:'image/webp'})));
+   offset+=size;
+  }
+  album();
+ }
+ return;
+ }catch{if(photos.length){$('hint').textContent=photos.length+' photos loaded. Refresh to retry the rest.';return}$('message').textContent='Couldn’t open the photos. Reopen the full link and try again.'}
  }
 
  album()
