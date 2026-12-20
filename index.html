@@ -134,7 +134,7 @@ document.querySelector('form').onsubmit=async e=>{
  if(location.hash){
  $('message').textContent='Opening the album…';
  try {
- const key=await crypto.subtle.importKey('raw',Uint8Array.from(location.hash.slice(1).match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
+ const key=await crypto.subtle.importKey('raw',location.hash.length===44 ? Uint8Array.from(atob(location.hash.slice(1).replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)) : Uint8Array.from(location.hash.slice(1).match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
  const data=new Uint8Array(await (await fetch('album.bin')).arrayBuffer());
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
  photos.push(...JSON.parse(new TextDecoder().decode(plain)));
