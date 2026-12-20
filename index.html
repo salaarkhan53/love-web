@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>BoBo’s Birthday Garden</title><style>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1,viewport-fit=cover"><title>BoBo’s Birthday Garden</title><style>
 *{box-sizing:border-box}body{margin:0;background:repeating-linear-gradient(90deg,#efb7b7 0 15px,#f7cbbe 15px 30px);color:#253f35;text-align:center;font:16px/1.5 system-ui}main{max-width:580px;margin:auto;padding:14px 12px 88px}#gate{display:grid;align-content:center;min-height:95svh}
 [hidden]{display:none!important}
 form,section{background:#fff8e7;outline:1px dashed #b09971;outline-offset:-9px;box-shadow:0 8px 28px #6b392637;border-radius:22px;padding:26px 20px;animation:open .65s both}
@@ -26,12 +26,35 @@ dialog{background:#142821;color:white;width:100%;max-width:600px;max-height:96sv
 article{text-align:left;font:19px/1.7 Georgia;background:repeating-linear-gradient(transparent 0 31px,#cab89c66 31px 32px);padding:8px}
 details{background:#fbd9cd;margin:16px 0;padding:18px;border-radius:5px;font:italic 20px/1.5 Georgia;box-shadow:0 3px 6px #693a2226}
 details:nth-child(even){background:#e0e9ce}summary{cursor:pointer}details[open] p{animation:open .6s both}
-#storyPic{width:100%;height:39svh;object-fit:contain;background:#f5e5cf;border:7px solid white;box-shadow:0 4px 12px #58352226}
-#storyText{font:19px/1.45 Georgia;min-height:90px}
 #disc{width:190px;aspect-ratio:1;margin:25px auto;border-radius:50%;background:radial-gradient(circle,#fff8e7 3%,#df7583 4% 30%,transparent 31%),repeating-radial-gradient(#202e28 0 2px,#38453f 3px 4px);animation:spin 7s linear infinite;display:grid;place-items:center;color:#fff;font-size:32px}
 a{display:block;margin:10px 0}a small{display:block;margin-top:6px;color:#f7ceae}
 @keyframes open{from{opacity:0;transform:translateY(25px) rotate(-3deg)}}@keyframes sway{50%{transform:rotate(3deg)}}@keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+main{height:100dvh;padding:env(safe-area-inset-top) 0 0;overflow:hidden}
+#gate{height:100%;min-height:0;overflow:auto;padding:12px;align-content:safe center}
+#show{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{padding:0 14px}
+nav{position:static;transform:none;width:100%;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+section{margin:0 9px 6px;overflow:auto;overscroll-behavior:contain;padding:20px 16px;scrollbar-width:none}
+section:first-of-type{display:flex;align-items:center;justify-content:safe center;flex-direction:column;gap:clamp(6px,1.4dvh,14px)}
+section:first-of-type>*{flex:none;margin:0}
+section svg{width:min(70%,31dvh)}
+h1{font-size:min(12vw,6.6dvh)}
+#fan:not(:empty){width:min(100%,49dvh);margin:18px 0}
+#message:empty,#result:empty,#fan:empty{display:none}
+#grid img{margin:0}
+h2{font-size:clamp(28px,5dvh,40px);margin:8px 0}
+#disc{width:min(29vw,15dvh);margin:12px auto}
+details{font-size:17px;padding:12px;margin:10px 0}
+details p{margin:8px 0}
+section:last-of-type p{font-size:14px;margin:10px 0}
+a{padding:9px;margin:7px 0}
+@media(max-height:710px){header button{min-height:36px}section{padding:14px}#disc{width:10dvh}a small{margin-top:2px;font-size:10px}a{font-size:13px;padding:6px}details{font-size:16px;margin:6px 0;padding:9px}form svg{width:54%}}
+article{font:17px/1.42 Georgia;background:none}article p{margin:0 0 12px}
+@media(max-height:710px){article{font-size:16px;padding:2px}details{margin:4px 0;padding:7px}details p{margin:4px 0}section:nth-of-type(4) h2{margin:4px 0}}
 </style><main><div id=gate><form><svg viewBox="0 0 350 120" aria-hidden="true"><defs><g id="flower"><ellipse transform="rotate(0)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(51.42857142857143)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(102.85714285714286)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(154.28571428571428)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(205.71428571428572)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(257.14285714285717)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(308.57142857142856)" cy="-12" rx="7" ry="14"/><circle r="6" fill="#e5a939"/></g></defs>
 <path d="M175 112Q133 29 24 66M175 112Q222 28 326 66M175 112V30" fill="none" stroke="#57735b" stroke-width="3"/>
 <g transform="translate(175 0) scale(1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#flower" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#flower" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#flower" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g><g transform="translate(175 0) scale(-1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#flower" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#flower" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#flower" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g>
@@ -41,47 +64,37 @@ a{display:block;margin:10px 0}a small{display:block;margin-top:6px;color:#f7ceae
 <path d="M175 112Q133 29 24 66M175 112Q222 28 326 66M175 112V30" fill="none" stroke="#57735b" stroke-width="3"/>
 <g transform="translate(175 0) scale(1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#bloom" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#bloom" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#bloom" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g><g transform="translate(175 0) scale(-1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#bloom" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#bloom" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#bloom" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g>
 <use href="#bloom" transform="translate(175 38) scale(1.35)" fill="#f693a3"/><path fill="none" stroke="#b23348" stroke-width="5" d="M175 105C99 117 142 66 175 105C206 66 256 117 175 105L153 119M175 105L197 119"/></svg><h1>HBD Mela <strong>BoBo</strong></h1><small>Today belongs to you</small><div id=fan></div><button onclick="go(1)">Open your letter ✉</button><p id=message role=status></p></section>
-<section hidden><small>01 • Birthday post</small><h2>Dear BoBo,</h2><article><p id=memory hidden>You probably forgot sending some of these. I didn’t. I saved them as they came in, one by one. Then I tried to pick a favorite for your birthday. You can see how well that went.</p>
+<section hidden><small>Birthday post</small><h2>Dear BoBo,</h2><article><p id=memory hidden>You probably forgot sending some of these. I didn’t. I saved them as they came in, one by one. Then I tried to pick a favorite for your birthday. You can see how well that went.</p>
 <p>Somewhere in your phone there’s probably a picture you almost deleted because you didn’t like the angle. I bet it’s one of the ones I’d have kept.</p><p>I hope someone makes you laugh right when you’re trying to look serious for the cake photo. That’s the one I want from today.</p><p>May this year bring you good news on ordinary Tuesdays and a hundred reasons to say, “Wait, take one more.”</p><i>Happy birthday, Naina! ✿</i></article><p><button onclick="go(2)">See what I saved →</button></p></section>
-<section hidden><small>02 • The photo album</small><h2>Kept by me</h2><p id=hint>Open the full birthday link to see the pictures.</p><div id=grid></div><button onclick="go(3)">Read the stories →</button></section>
-<section hidden><small>03 • Behind the pictures</small><h2>Little stories</h2><img id=storyPic hidden alt="Story portrait"><h3 id=storyName></h3><p id=storyText></p><div class=row><button onclick="story(-1)">←</button><small id=page></small><button onclick="story(1)">→</button></div></section>
-<section hidden><small>04 • Open when…</small><h2>Pocket notes</h2>
+<section hidden><small>The photo album</small><h2>Kept by me</h2><p id=hint>Open the full birthday link to see the pictures.</p><div id=grid></div></section><section hidden><small>Open when…</small><h2>Pocket notes</h2>
+<details open><summary>Late wala Sorry</summary><p>Dekho mujay pata ha tum muj sa zyada time naraz nhi reh sakti or tum na mera sorry qabool kr lia hoga, Q k tum mera bobo hooo.</p></details>
 <details><summary>You wake up tomorrow</summary><p>Birthday rules have a 24-hour grace period. Cake for breakfast is still allowed.</p></details>
 <details><summary>You catch yourself overthinking</summary><p>Go make chai. Let the tea steep longer than the thought this time.</p></details>
 <details><summary>Something good happens</summary><p>Send the long voice note. Start at the beginning. Keep all the unnecessary details.</p></details>
 <details><summary>You need a little courage</summary><p>Remember one thing you do easily now that used to scare you. Give today’s version of you the same chance.</p></details>
 <button id=wish>Make a birthday wish ✦</button><p id=result></p></section>
-<section hidden><small>05 • Birthday mixtape</small><h2>BoBo on vinyl</h2><div id=disc>✦　</div><button id=play>♫ Play birthday tune</button><p>Three songs to open on YouTube</p>
+<section hidden><small>Birthday mixtape</small><h2>BoBo on vinyl</h2><div id=disc>✦　</div><button id=play>♫ Play birthday tune</button><p>Tum khud apnay aap ma hi aik ghazal hoo but this three favourite songs to open on Youtube</p>
 <a target=_blank rel=noreferrer href="https://www.youtube.com/results?search_query=Tera%20Woh%20Pyaar%20Asim%20Azhar%20%26%20Momina%20Mustehsan">Tera Woh Pyaar ↗<small>Asim Azhar & Momina Mustehsan</small></a><a target=_blank rel=noreferrer href="https://www.youtube.com/results?search_query=Aaj%20Jaane%20Ki%20Zid%20Na%20Karo%20Farida%20Khanum">Aaj Jaane Ki Zid Na Karo ↗<small>Farida Khanum</small></a><a target=_blank rel=noreferrer href="https://www.youtube.com/results?search_query=Mere%20Rashke%20Qamar%20Rahat%20Fateh%20Ali%20Khan">Mere Rashke Qamar ↗<small>Rahat Fateh Ali Khan</small></a></section>
-<nav><button onclick="go(0)"><span>✿</span>Garden</button><button onclick="go(1)"><span>✉</span>Letter</button><button onclick="go(2)"><span>▧</span>Gallery</button><button onclick="go(3)"><span>☾</span>Stories</button><button onclick="go(4)"><span>✦</span>Notes</button><button onclick="go(5)"><span>♫</span>Music</button></nav></div></main>
-<dialog id=viewer><div class=row><small id=count></small><button onclick="$('viewer').close()">Close ×</button></div><img id=portrait alt="Naina"><div class=row><button onclick="turn(-1)">←</button>Swipe<button onclick="turn(1)">→</button></div></dialog>
+<nav><button onclick="go(0)"><span>✿</span>Garden</button><button onclick="go(1)"><span>✉</span>Letter</button><button onclick="go(2)"><span>▧</span>Gallery</button><button onclick="go(3)"><span>✦</span>Notes</button><button onclick="go(4)"><span>♫</span>Music</button></nav></div></main>
+<dialog id=viewer><div class=row><small>✿</small><button onclick="$('viewer').close()">Close ×</button></div><img id=portrait alt="Naina"><div class=row><button onclick="turn(-1)">←</button>Swipe<button onclick="turn(1)">→</button></div></dialog>
 <script>
 const photos=[];const $=id=>document.getElementById(id),motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 function go(i){
  document.querySelectorAll('section').forEach((s,j)=>s.hidden=j!==i);
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-current',i===j));
- scrollTo(0,0)
+ document.querySelectorAll('section')[i].scrollTop=0
 }
-let pos=0,chapter=0;
-function turn(d){pos=(pos+d+photos.length)%photos.length;$('portrait').src=photos[pos];$('count').textContent=(pos+1)+' / '+photos.length}
+let pos=0;
+function turn(d){pos=(pos+d+photos.length)%photos.length;$('portrait').src=photos[pos]}
 function view(i){pos=i;turn(0);$('viewer').showModal()}
-const tales=[
-['The cover debate','I opened the folder to choose one picture for your birthday. This was the first contender. Then I scrolled. That was my mistake.'],
-['Just one more','The light blue, the tilted head, the tiny smile. I had already picked a cover and here I was, changing my mind again.'],
-['The filter department','Someone made a filter with a whole lot of tiny hearts. BoBo tried it. Somewhere in my camera roll, another permanent resident moved in.'],
-['The almost candid','A sideways glance, a pearl necklace, and a photo that looks like the middle of a story. I still want to know what happened just outside the frame.'],
-['The final decision','By this point I had invented a whole gallery to avoid making a decision. So you get to pick the favorite. I’m keeping all of them.']];
-function story(d){chapter=(chapter+d+tales.length)%tales.length;
- $('storyName').textContent=tales[chapter][0];$('storyText').textContent=tales[chapter][1];$('page').textContent=(chapter+1)+' / '+tales.length;
- if(photos.length){$('storyPic').hidden=false;$('storyPic').src=photos[chapter];if(motion)$('storyPic').animate([{opacity:0,transform:'rotate(-5deg)'},{opacity:1,transform:'none'}],420)}}
 function swipe(el,fn){let x;el.ontouchstart=e=>x=e.touches[0].clientX;el.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45)fn(dx<0?1:-1)}}
-swipe($('portrait'),turn);swipe($('storyPic'),story);
+swipe($('portrait'),turn);
 function album(){
  $('memory').hidden=true;
- if(photos.length){$('memory').hidden=false;$('hint').textContent=photos.length+' photographs • Tap to enlarge';
- photos.forEach((src,i)=>{if(i<$("grid").childElementCount)return;let b=document.createElement('button'),img=new Image();if(i>=5)img.loading='lazy';img.src=src;img.alt='Naina';b.append(img,'No. '+(i+1));b.onclick=()=>view(i);$('grid').append(b);
+ if(photos.length){$('memory').hidden=false;$('hint').textContent='Tap to enlarge';
+ photos.forEach((src,i)=>{if(i<$("grid").childElementCount)return;let b=document.createElement('button'),img=new Image();if(i>=5)img.loading='lazy';img.src=src;img.alt='Naina';b.append(img);b.onclick=()=>view(i);$('grid').append(b);
  if(i<3){let copy=img.cloneNode();copy.onclick=b.onclick;$('fan').append(copy)}})}
- if(photos.length<=5)story(0)
+ 
 }
 let audio;
 $('play').onclick=async()=>{
@@ -95,7 +108,7 @@ $('play').onclick=async()=>{
 function burst(){
  if(!motion)return;
  for(let j=0;j<25;j++){
- let f=document.createElement('span');f.textContent=j%2?'✿':'✦';f.style.cssText='position:fixed;pointer-events:none;z-index:5;top:-32px;color:'+(j%2?'#d35768':'#d29830')+';font-size:22px;left:'+Math.random()*85+'vw';
+ let f=document.createElement('span');f.textContent=j%2?'✿':'♥';f.style.cssText='position:fixed;pointer-events:none;z-index:5;top:-32px;color:'+(j%2?'#d35768':'#d29830')+';font-size:22px;left:'+Math.random()*85+'vw';
  document.body.append(f);f.animate([{transform:'none'},{transform:'translateY(110vh) rotate(390deg)'}],1800+Math.random()*2200).onfinish=()=>f.remove()
  }}
 $('wish').onclick=()=>{burst();$('result').textContent='Keep it a secret, BoBo. Fingers crossed for you!'}
@@ -103,7 +116,7 @@ document.querySelector('form').onsubmit=async e=>{
  e.preventDefault();
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('code').value));
  if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')!=='75693dc261cbde23f5343b6afa9623f00f64cb46a8ee196f09a173aa23523b14'){$('err').textContent='Try the code again.';return}
- $('gate').hidden=true;$('show').hidden=false;scrollTo(0,0);burst();go(0);story(0);
+ $('gate').hidden=true;$('show').hidden=false;scrollTo(0,0);burst();go(0);
  if(location.hash){
  $('message').textContent='Opening the album…';
  try {
@@ -114,8 +127,8 @@ document.querySelector('form').onsubmit=async e=>{
  $('message').textContent='';
  album();
  for(let part=0;part<10;part++){
-  $('hint').textContent=photos.length+' photos ready • Loading more…';
-  const res=await fetch('garden'+part+'.bin');
+  $('hint').textContent='Loading more…';
+  const res=await fetch('garden'+part+'.bin?v=garden');
   if(!res.ok)throw Error('Album unavailable');
   const bytes=new Uint8Array(await res.arrayBuffer());
   const buffer=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
@@ -128,7 +141,7 @@ document.querySelector('form').onsubmit=async e=>{
   album();
  }
  return;
- }catch{if(photos.length){$('hint').textContent=photos.length+' photos loaded. Refresh to retry the rest.';return}$('message').textContent='Couldn’t open the photos. Reopen the full link and try again.'}
+ }catch{if(photos.length){$('hint').textContent='Some photos loaded. Refresh to retry the rest.';return}$('message').textContent='Couldn’t open the photos. Reopen the full link and try again.'}
  }
 
  album()
