@@ -36,7 +36,7 @@ h2{font-size:33px}a{display:block;font:italic bold 19px Georgia;margin:10px auto
 <h1>A birthday<br>keepsake</h1>
 <svg viewBox="0 0 180 134" aria-hidden="true"><g stroke="#94263e" stroke-width="3" stroke-linejoin="round"><rect x="32" y="54" width="116" height="76" rx="5" fill="#ffc5bd"/><rect x="24" y="43" width="132" height="24" rx="4" fill="#ffe6cd"/><path fill="#c73951" d="M78 43h24v87H78z"/><g id="bow" fill="#ee6171"><path d="M90 43C-26 52 44-45 90 43C136-45 206 52 90 43Z"/><path d="M90 42Q66 11 54 27M90 42Q114 11 126 27" fill="none"/><circle cx="90" cy="38" r="12"/></g></g><path fill="#d59b37" d="M12 3Q13 18 25 20Q13 21 12 37Q11 21 0 20Q11 18 12 3M165 78l5 13 10 4-10 4-5 13-4-13-10-4 10-4Z"/></svg>
 <label for=code>Our secret code</label><input id=code type=password required autocomplete=off><button>Untie the ribbon ✿</button><div id=err role=alert></div></form></section>
-<section id=show hidden><nav>✿ Birthday edition<button onclick="location.reload()">Lock ↗</button></nav>
+<section style="overflow:clip" id=show hidden><nav>✿ Birthday edition<button onclick="location.reload()">Lock ↗</button></nav>
 <h1>HBD Mela <b>BoBo</b></h1>
 <div id=album hidden><small>I kept these, too.</small>
 <div id=deck><figure><img alt="A portrait of Naina"><figcaption></figcaption></figure></div>
@@ -75,6 +75,16 @@ document.querySelector('form').onsubmit=async e=>{
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('code').value));
  if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')!=='75693dc261cbde23f5343b6afa9623f00f64cb46a8ee196f09a173aa23523b14'){$('err').textContent='Try the code again.';return}
  $('gate').hidden=true;$('show').hidden=false;scrollTo(0,0);burst();
+ if(location.hash){
+ $('message').textContent='Opening the album…';
+ try {
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(location.hash.slice(1).match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
+ const data=new Uint8Array(await (await fetch('album.bin')).arrayBuffer());
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
+ photos.push(...JSON.parse(new TextDecoder().decode(plain)));
+ $('message').textContent='';
+ }catch{$('message').textContent='Couldn’t open the photos. Reopen the full link and try again.'}
+ }
  if(photos.length){$('album').hidden=$('memory').hidden=false;turn(0)}
 }
 </script></html>
