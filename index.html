@@ -55,6 +55,20 @@ a{padding:9px;margin:7px 0}
 @media(max-height:710px){header button{min-height:36px}section{padding:14px}#disc{width:10dvh}a small{margin-top:2px;font-size:10px}a{font-size:13px;padding:6px}details{font-size:16px;margin:6px 0;padding:9px}form svg{width:54%}}
 article{font:17px/1.42 Georgia;background:none}article p{margin:0 0 12px}
 @media(max-height:710px){article{font-size:16px;padding:2px}details{margin:4px 0;padding:7px}details p{margin:4px 0}section:nth-of-type(4) h2{margin:4px 0}}
+@media(prefers-reduced-motion:no-preference){
+ #fan img{animation:unfold .72s cubic-bezier(.2,.85,.3,1.16) .15s backwards}
+ #fan img:nth-child(2){animation-delay:.3s}
+ #fan img:last-child{animation-delay:.45s}
+ @keyframes unfold{from{opacity:0;transform:translateY(18px) scale(.76) rotate(0)}}
+ nav [aria-current=true] span{animation:bloom .48s ease-out}
+ @keyframes bloom{45%{transform:translateY(-3px) rotate(-12deg) scale(1.23)}}
+ section h1 strong{position:relative}
+ section h1 strong::before,section h1 strong::after{content:"✦";position:absolute;top:20%;left:1%;font:normal .29em Georgia;color:#c68a32;animation:twinkle 2.8s ease-in-out infinite}
+ section h1 strong::after{left:auto;right:1%;top:60%;animation-delay:-1.4s}
+ @keyframes twinkle{0%,100%{opacity:.22;transform:scale(.55)}50%{opacity:1;transform:rotate(90deg) scale(1.08)}}
+ dialog[open]{animation:unveil .3s ease-out}
+ @keyframes unveil{from{opacity:0;transform:scale(.95)}}
+}
 </style><main><div id=gate><form><svg viewBox="0 0 350 120" aria-hidden="true"><defs><g id="flower"><ellipse transform="rotate(0)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(51.42857142857143)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(102.85714285714286)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(154.28571428571428)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(205.71428571428572)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(257.14285714285717)" cy="-12" rx="7" ry="14"/><ellipse transform="rotate(308.57142857142856)" cy="-12" rx="7" ry="14"/><circle r="6" fill="#e5a939"/></g></defs>
 <path d="M175 112Q133 29 24 66M175 112Q222 28 326 66M175 112V30" fill="none" stroke="#57735b" stroke-width="3"/>
 <g transform="translate(175 0) scale(1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#flower" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#flower" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#flower" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g><g transform="translate(175 0) scale(-1 1)"><path fill="#547761" d="M22 88Q19 37 47 19Q51 54 22 88M45 70Q82 105 113 88Q83 66 45 70M82 59Q91 24 135 28Q123 53 82 59"/><use href="#flower" transform="translate(70 52) rotate(18)" fill="#d85765"/><use href="#flower" transform="translate(141 70) scale(.63)" fill="#ffa993"/><use href="#flower" transform="translate(29 85) scale(.54)" fill="#ffcb61"/></g>
