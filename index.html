@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ef8494">
-  <title>Naina</title>
+  <title>Happy Birthday, Naina</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
@@ -491,16 +491,40 @@
       .letter-card summary { align-items: flex-start; flex-direction: column; gap: 5px; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+  
+    .gate { min-height:100svh; padding:18px 12px }
+    .gate-card { text-align:center; border-radius:28px; outline:1px dashed #e5acae; outline-offset:-9px }
+    .gate .gate-title {font-size:clamp(40px,12vw,54px);margin:0}
+    .gate label {display:block;font-size:14px;margin:14px auto}
+    .gate input {min-width:0;font-size:16px}
+    .cake {display:block;width:210px;max-width:100%;margin:10px auto}
+    #wish {display:block;background:none;border:none;margin:0 auto 24px;color:#952348;cursor:pointer}
+    #wish span {display:block;padding:12px 16px;background:#ffe3e6;border-radius:25px;font-size:14px}
+    #wish.out .flame {display:none}
+    @media(max-width:520px){
+      .site-nav {display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+      .nav-button {min-height:48px;padding:4px;flex-direction:column;gap:2px}
+      .love-header {padding:10px 6px}
+      .panel-title {font-size:30px}
+    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
   </style>
 </head>
 <body>
   <main id="gate" class="gate">
     <div class="gate-card">
-      <h1 class="gate-title">Enter the secret code</h1>
-      <form id="password-form">
+      <h1 class="gate-title">Happy Birthday,<br>Naina!</h1>
+      <svg class="cake" viewBox="0 0 240 148" aria-hidden="true">
+ <ellipse cx="120" cy="132" rx="92" ry="10" fill="#efc5bd"/>
+ <path fill="#c98934" d="M28 44q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13M202 20q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13"/>
+ <rect x="51" y="66" width="138" height="65" rx="12" fill="#ed8094"/>
+ <path stroke="#ffccbc" stroke-width="9" d="M51 109H189"/>
+ <path fill="#ffecdc" stroke="#da697d" stroke-width="2" d="M50 84Q45 54 120 54T190 84q-10 19-20 0t-20 0t-20 0t-20 0t-20 0t-20 0t-20 0Z"/>
+ <g transform="translate(84 0)"><rect x="-5" y="33" width="10" height="36" rx="3" fill="#ae345b"/><path stroke="#ffe5ca" stroke-width="4" d="M-5 44l10-6m-10 17 10-6m-10 17 10-6"/><path class="flame" fill="#ffac31" d="M0 5C-2 13-17 27 0 31Q15 28 0 5"/></g><g transform="translate(120 0)"><rect x="-5" y="33" width="10" height="36" rx="3" fill="#ae345b"/><path stroke="#ffe5ca" stroke-width="4" d="M-5 44l10-6m-10 17 10-6m-10 17 10-6"/><path class="flame" fill="#ffac31" d="M0 5C-2 13-17 27 0 31Q15 28 0 5"/></g><g transform="translate(156 0)"><rect x="-5" y="33" width="10" height="36" rx="3" fill="#ae345b"/><path stroke="#ffe5ca" stroke-width="4" d="M-5 44l10-6m-10 17 10-6m-10 17 10-6"/><path class="flame" fill="#ffac31" d="M0 5C-2 13-17 27 0 31Q15 28 0 5"/></g>
+ </svg><label for="password">Enter our secret code for your surprise</label><form id="password-form">
         <div class="field-row">
           <input id="password" name="password" type="password" autocomplete="current-password" required aria-label="Secret code" aria-describedby="password-error">
-          <button class="unlock" type="submit">Enter</button>
+          <button class="unlock" type="submit">Open</button>
         </div>
         <p id="password-error" class="error" role="alert" aria-live="polite"></p>
       </form>
@@ -511,7 +535,7 @@
     <header class="love-header">
       <p class="header-hearts" aria-hidden="true">♥ ♥ ♥</p>
       <nav class="site-nav" aria-label="Site sections">
-        <button class="nav-button" type="button" data-view="letter" aria-selected="true"><span class="nav-icon" aria-hidden="true">♥</span> Love Letter</button>
+        <button class="nav-button" type="button" data-view="letter" aria-selected="true"><span class="nav-icon" aria-hidden="true">♥</span> Birthday</button>
         <button class="nav-button" type="button" data-view="music" aria-selected="false"><span class="nav-icon" aria-hidden="true">♫</span> Music</button>
         <button class="nav-button" type="button" data-view="notes" aria-selected="false"><span class="nav-icon" aria-hidden="true">▤</span> Notes</button>
         <button class="nav-button" type="button" data-view="gallery" aria-selected="false"><span class="nav-icon" aria-hidden="true">▧</span> Gallery</button>
@@ -521,12 +545,22 @@
     <div class="content-shell">
       <section class="tab-panel" id="panel-letter" aria-labelledby="letter-heading">
         <div class="paper-panel">
-          <h1 class="panel-title" id="letter-heading">My Dearest</h1>
+          <h1 class="panel-title" id="letter-heading">Happy Birthday, Bobo!</h1>
+          <button id="wish"><svg class="cake" viewBox="0 0 240 148" aria-hidden="true">
+ <ellipse cx="120" cy="132" rx="92" ry="10" fill="#efc5bd"/>
+ <path fill="#c98934" d="M28 44q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13M202 20q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13"/>
+ <rect x="51" y="66" width="138" height="65" rx="12" fill="#ed8094"/>
+ <path stroke="#ffccbc" stroke-width="9" d="M51 109H189"/>
+ <path fill="#ffecdc" stroke="#da697d" stroke-width="2" d="M50 84Q45 54 120 54T190 84q-10 19-20 0t-20 0t-20 0t-20 0t-20 0t-20 0t-20 0Z"/>
+ <g transform="translate(84 0)"><rect x="-5" y="33" width="10" height="36" rx="3" fill="#ae345b"/><path stroke="#ffe5ca" stroke-width="4" d="M-5 44l10-6m-10 17 10-6m-10 17 10-6"/><path class="flame" fill="#ffac31" d="M0 5C-2 13-17 27 0 31Q15 28 0 5"/></g><g transform="translate(120 0)"><rect x="-5" y="33" width="10" height="36" rx="3" fill="#ae345b"/><path stroke="#ffe5ca" stroke-width="4" d="M-5 44l10-6m-10 17 10-6m-10 17 10-6"/><path class="flame" fill="#ffac31" d="M0 5C-2 13-17 27 0 31Q15 28 0 5"/></g><g transform="translate(156 0)"><rect x="-5" y="33" width="10" height="36" rx="3" fill="#ae345b"/><path stroke="#ffe5ca" stroke-width="4" d="M-5 44l10-6m-10 17 10-6m-10 17 10-6"/><path class="flame" fill="#ffac31" d="M0 5C-2 13-17 27 0 31Q15 28 0 5"/></g>
+ </svg><span aria-live="polite">Make a wish & tap to blow out the candles</span></button>
           <details class="letter-card" open>
-            <summary><span class="script-title">A Letter For You</span><span class="open-hint">♡ Click to open</span></summary>
+            <summary><span class="script-title">For my birthday girl</span><span class="open-hint">♡ Tap to open</span></summary>
             <div class="letter-body">
-              <p>Dear Bobo,</p>
-              <p>Every day with you feels like a beautiful gift. Thank you for making even the ordinary moments feel special. I hope this little corner reminds you how loved you are.</p>
+              <p>My dearest Naina,</p>
+              <p>If I could steal one minute of your birthday, I’d take the one just before you blow out the candles. I’d love to see you close your eyes and smile at whatever you’re wishing for.</p>
+              <p>My wish for you is a year full of good news, long laughs, and the kind of ordinary days you somehow always make special for me.</p>
+              <p>Happy birthday, Bobo. I’m so glad you were born. ♡</p>
               <p class="signature">Always yours ♡</p>
             </div>
           </details>
@@ -535,7 +569,7 @@
 
       <section class="tab-panel" id="panel-music" aria-labelledby="music-heading" hidden>
         <div class="paper-panel">
-          <h1 class="panel-title" id="music-heading">A Song For Us</h1>
+          <h1 class="panel-title" id="music-heading">Your Birthday Playlist</h1>
           <div class="music-note"><span class="big-note" aria-hidden="true">♫</span><p>A few Urdu melodies for my favorite person.</p></div>
           <div class="song-list" aria-label="Romantic Urdu songs">
             <a class="song-row" href="https://www.youtube.com/results?search_query=Afreen+Afreen+Coke+Studio+Rahat+Fateh+Ali+Khan+Momina+Mustehsan" target="_blank" rel="noopener noreferrer">
@@ -556,11 +590,11 @@
 
       <section class="tab-panel" id="panel-notes" aria-labelledby="notes-heading" hidden>
         <div class="paper-panel">
-          <h1 class="panel-title" id="notes-heading">Little Reminders</h1>
+          <h1 class="panel-title" id="notes-heading">Three birthday wishes</h1>
           <div class="note-list">
-            <div class="note-row">You are loved more than you know. ♡</div>
-            <div class="note-row">Take a breath. You’re doing better than you think.</div>
-            <div class="note-row">No matter what, I’m always in your corner.</div>
+            <div class="note-row">May your favorite song come on just when you need it.</div>
+            <div class="note-row">May the dream you keep quietly to yourself come true.</div>
+            <div class="note-row">May I get to celebrate a hundred more birthdays with you.</div>
           </div>
         </div>
       </section>
@@ -592,6 +626,18 @@
   </main>
 
   <script>
+    const wish = document.querySelector("#wish");
+    wish.onclick = () => {
+      const out = wish.classList.toggle("out");
+      wish.querySelector("span").textContent = out ? "I hope it comes true, Bobo! ♡ Tap to relight" : "Make a wish & tap to blow out the candles";
+      if (!out || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      for (let i=0; i<55; i++) {
+        const bit = document.createElement("i");
+        bit.style.cssText = "position:fixed;pointer-events:none;z-index:99;top:-14px;width:7px;height:12px;left:"+Math.random()*98+"%;background:"+["#da3961","#ffbd40","#ae85db"][i%3];
+        document.body.append(bit);
+        bit.animate([{transform:"none"},{transform:"translateY(105vh) rotate(720deg)"}],1200+Math.random()*1400).onfinish = () => bit.remove();
+      }
+    };
     const accessCode = "Bobo2012";
     const gate = document.querySelector("#gate");
     const site = document.querySelector("#site");
